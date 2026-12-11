@@ -178,7 +178,7 @@ async def audio_handler(message: Message):
         await message.answer("Файл слишком большой. Максимум — 20 МБ.")
         return
 
-    status = await message.answer("Получил аудио. Начинаю обработку...")
+    status = await message.reply("Получил аудио. Начинаю обработку...")
     temp_path = None
 
     try:
@@ -218,7 +218,7 @@ async def audio_handler(message: Message):
             await status.edit_text(parts[0])
 
             for part in parts[1:]:
-                await message.answer(part)
+                await message.reply(part)
 
     except Exception:
         logger.exception("Ошибка обработки сообщения")
